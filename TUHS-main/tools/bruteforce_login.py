@@ -34,7 +34,7 @@ def main():
     parser.add_argument('--port', default=5051, type=int)
     parser.add_argument('--username', required=True)
     parser.add_argument('--mode', choices=['pin4', 'pin6'], default='pin6')
-    parser.add_argument('--max', type=int, default=500, help='Max attempts (default: 500)')
+    parser.add_argument('--max', type=int, default=9999, help='Max attempts (default: 500)')
     parser.add_argument('--sleep', type=float, default=0.0, help='Sleep between attempts (seconds)')
     args = parser.parse_args()
 

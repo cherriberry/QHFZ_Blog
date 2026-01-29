@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songs</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+        }
+        .top-bar {
+            background-color: #8B4513; /* Red-brown */
+            padding: 20px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .top-bar-text-1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            position: absolute;
+            left: 400px;
+            top: 15px;
+            text-decoration: none;
+        }
+        .top-bar-text-2 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            position: absolute;
+            left: 800px;
+            top: 15px;
+            text-decoration: none;
+        }
+        .search-box {
+            border: 1px solid #ccc;
+            padding: 7px;
+            margin-right: 60px; 
+        }
+        .sort-select {
+            position: absolute;
+            right: 10%;
+            top: 15%;
+        }
+        .page-container {
+            display: flex;
+            padding: 20px;
+        }
+        .left-sidebar {
+            flex: 1;
+            margin-right: 20px;
+        }
+        .category-list {
+            list-style: none;
+            padding: 0;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 10px;
+        }
+        .category-list li {
+            padding: 12px 15px;
+            display: block;
+            border-bottom: 1px solid #eee;
+        }
+        .category-list li:last-child {  /* 最后一列不显示下边框 */
+            display: block;
+            border-bottom: none;
+        }
+        .category-list a {  /* 美化歌名文字 */
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+        .category-list a:hover, .category-list a.active {
+            color: #8B4513;
+        }
+        .right-content {
+            flex: 4;
+        }
+        .pagination {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .pagination a {
+            margin: 0 5px;
+            padding: 8px 12px;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+        .pagination a:hover {
+            border-color: #8B4513;
+        }
+        .pagination a.current {
+            background-color: #8B4513;
+            color: #fff;
+            border-color: #8B4513;
+        }
+        .page-number {
+            margin: 0 10px;
+        }
+        
+        /* 页码跳转样式 */
+        .page-jump {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 10px;
+        }
+        
+        .page-jump input {
+            width: 50px;
+            padding: 5px;
+            margin: 0 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            text-align: center;
+        }
+        
+        .page-jump button {
+            padding: 5px 10px;
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .page-jump button:hover {
+            background-color: #6b3410;
+        }
+        .songs-grid {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        .item-list {
+            list-style: none;
+            padding: 0;
+        }
+        .item-list li {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+        .item-list a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+            font-family: "Courier New", Courier, monospace;  
+            display: flex; 
+            align-items: center; 
+        }
+        .item-list a:hover {
+            color: #8B4513;
+        }
+        .song-name {
+            display: inline-block;
+            min-width: 500px; 
+            padding-right: 20px;
+        }
+        .singer-name {
+            display: inline-block;
+        }
+        .li_1 {
+            background-color: #f9f9f9;
+        }
+        .li_2 {
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <span> <!--歌曲页面跳转-->
+            <a href='http://127.0.0.1:8000/songs/' class="top-bar-text-1">Songs</a>
+        </span>
+        <span> <!--歌手页面跳转-->
+            <a href='http://127.0.0.1:8000/singers/' class="top-bar-text-2">Singers</a>
+        </span>
+
+        <form method="get" action="/search/" class="search-form">  <!--搜索-->
+            <select name="search_item" class="search-item"> 
+                <option value="Singer" {% if search_item == 'Singer' %}selected{% endif %}>歌手</option>
+                <option value="Song" {% if search_item == 'Song' %}selected{% endif %}>歌曲</option>
+            </select> 
+            <input type="text" name="search" class="search-box" placeholder="搜索歌手或歌曲..." value="{{ search_query }}">
+            <button type="submit" class="search-button">搜索</button>
+        </form>
+    </div>
+
+    <div class="page-container">
+        <div class="left-sidebar">
+            <ul class="category-list">
+                <li><a href="{% url 'home' %}" class="{% if not selected_category %}active{% endif %}">所有歌曲</a></li>
+                {% for category in categories %}
+                <li><a href="?category={{ category }}" class="{% if selected_category == category %}active{% endif %}">{{ category }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="right-content">
+            <div class="songs-grid">
+                <h2>All Songs</h2>
+                <form method="get" class="sort-form">
+                    <select name="sort" class="sort-select" onchange="this.form.submit()">  <!--排序-->
+                        <option value="Singer" {% if sort_by == 'Singer' %}selected{% endif %}>按歌手排序</option>
+                        <option value="Song" {% if sort_by == 'Song' %}selected{% endif %}>按歌名排序</option>
+                    </select>
+                    <input type="hidden" name="search" value="{{ search_query }}">
+                    <input type="hidden" name="search_item" value="{{ search_item }}">
+                </form>
+                
+                {% if error %}
+                    <p style="color: red;">{{ error }}</p>
+                {% else %}
+                    <ul class="item-list">
+                        {% for song in songs_page %}
+                        <li class="{% if forloop.counter0|divisibleby:2 %}li_1{% else %}li_2{% endif %}">
+                            <a href="http://127.0.0.1:8000/songs/{{ song.Song }}/">
+                                <span class="song-name">{{ song.Song }}</span>
+                                <span class="singer-name">(from.{{ song.Singer }})</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="pagination">
+                {% if songs_page.has_previous %}
+                    <a href="?page=1{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">首页</a>
+                    <a href="?page={{ songs_page.previous_page_number }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">上一页</a>
+                {% endif %}
+
+                <span class="page-number">
+                    {% with ''|center:5 as range %}
+                    {% for _ in range %}
+                        {% with forloop.counter0|add:songs_page.number|add:-2 as page_number %}
+                            {% if page_number > 0 and page_number <= songs_page.paginator.num_pages %}
+                                <a href="?page={{ page_number }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}" 
+                                   class="{% if page_number == songs_page.number %}current{% endif %}">
+                                    {{ page_number }}
+                                </a>
+                            {% endif %}
+                        {% endwith %}
+                    {% endfor %}
+                    {% endwith %}
+                </span>
+
+                {% if songs_page.has_next %}
+                    <a href="?page={{ songs_page.next_page_number }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">下一页</a>
+                    <a href="?page={{ paginator.num_pages }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">尾页</a>
+                {% endif %}
+                
+                <!-- 页码跳转 -->
+                <div class="page-jump">
+                    <span>跳转到第</span>
+                    <input type="number" id="pageInput" min="1" max="{{ paginator.num_pages }}" placeholder="页码">
+                    <span>页</span>
+                    <button onclick="jumpToPage()">跳转</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function jumpToPage() {
+            const pageInput = document.getElementById('pageInput');
+            const page = parseInt(pageInput.value);
+            const maxPage = {{ paginator.num_pages }};
+            
+            if (page && page >= 1 && page <= maxPage) {
+                let url = '?page=' + page;
+                
+                {% if search_query %}
+                    url += '&search={{ search_query }}&search_item={{ search_item }}';
+                {% endif %}
+                
+                {% if sort_by %}
+                    url += '&sort={{ sort_by }}';
+                {% endif %}
+                
+                window.location.href = url;
+            } else {
+                alert('请输入有效的页码（1-' + maxPage + '）');
+                pageInput.focus();
+            }
+        }
+        
+        document.getElementById('pageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                jumpToPage();
+            }
+        });
+    </script>
+</body>
+</html> 
