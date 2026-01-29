@@ -162,12 +162,12 @@
         .item-list a:hover {
             color: #8B4513;
         }
-        .song-name {
+        .Blog-name {
             display: inline-block;
             min-width: 500px; 
             padding-right: 20px;
         }
-        .singer-name {
+        .id-name {
             display: inline-block;
         }
         .li_1 {
@@ -181,26 +181,29 @@
 <body>
     <div class="top-bar">
         <span> <!--歌曲页面跳转-->
-            <a href='http://127.0.0.1:8000/songs/' class="top-bar-text-1">Songs</a>
+            <a href='/home' class="top-bar-text-1">home</a>
         </span>
         <span> <!--歌手页面跳转-->
-            <a href='http://127.0.0.1:8000/singers/' class="top-bar-text-2">Singers</a>
+            <a href='/user' class="top-bar-text-2">user</a>
         </span>
 
         <form method="get" action="/search/" class="search-form">  <!--搜索-->
             <select name="search_item" class="search-item"> 
-                <option value="Singer" {% if search_item == 'Singer' %}selected{% endif %}>歌手</option>
-                <option value="Song" {% if search_item == 'Song' %}selected{% endif %}>歌曲</option>
+                <option value="id" {% if search_item == 'id' %}selected{% endif %}>从ID搜索</option>
+                <option value="name" {% if search_item == 'name' %}selected{% endif %}>从名字搜索</option>
             </select> 
-            <input type="text" name="search" class="search-box" placeholder="搜索歌手或歌曲..." value="{{ search_query }}">
+            <input type="text" name="search" class="search-box" placeholder="搜索博客..." value="{{ search_query }}">
             <button type="submit" class="search-button">搜索</button>
         </form>
     </div>
 
     <div class="page-container">
         <div class="left-sidebar">
+            <ul class="picture">
+                <img src="logo.png" alt="Logo">
+            </ul>
             <ul class="category-list">
-                <li><a href="{% url 'home' %}" class="{% if not selected_category %}active{% endif %}">所有歌曲</a></li>
+                <li><a href="{{ url_for('home') }}" class="{% if not selected_category %}active{% endif %}">所有歌曲</a></li>
                 {% for category in categories %}
                 <li><a href="?category={{ category }}" class="{% if selected_category == category %}active{% endif %}">{{ category }}</a></li>
                 {% endfor %}
@@ -209,11 +212,11 @@
 
         <div class="right-content">
             <div class="songs-grid">
-                <h2>All Songs</h2>
+                <h2>All Blogs</h2>
                 <form method="get" class="sort-form">
                     <select name="sort" class="sort-select" onchange="this.form.submit()">  <!--排序-->
-                        <option value="Singer" {% if sort_by == 'Singer' %}selected{% endif %}>按歌手排序</option>
-                        <option value="Song" {% if sort_by == 'Song' %}selected{% endif %}>按歌名排序</option>
+                        <option value="id" {% if sort_by == 'id' %}selected{% endif %}>按ID排序</option>
+                        <option value="name" {% if sort_by == 'name' %}selected{% endif %}>按标题排序</option>
                     </select>
                     <input type="hidden" name="search" value="{{ search_query }}">
                     <input type="hidden" name="search_item" value="{{ search_item }}">
@@ -223,11 +226,11 @@
                     <p style="color: red;">{{ error }}</p>
                 {% else %}
                     <ul class="item-list">
-                        {% for song in songs_page %}
-                        <li class="{% if forloop.counter0|divisibleby:2 %}li_1{% else %}li_2{% endif %}">
-                            <a href="http://127.0.0.1:8000/songs/{{ song.Song }}/">
-                                <span class="song-name">{{ song.Song }}</span>
-                                <span class="singer-name">(from.{{ song.Singer }})</span>
+                        {% for blog in blogs_page %}
+                        <li class="{% if loop.index0 % 2 == 0 %}li_1{% else %}li_2{% endif %}">
+                            <a href="/blog/{{ blog.id }}">
+                                <span class="blog-name">{{ blog.name }}</span>
+                                <span class="blog-content">(from.{{ blog.content }})</span>
                             </a>
                         </li>
                         {% endfor %}
@@ -236,35 +239,31 @@
             </div>
 
             <div class="pagination">
-                {% if songs_page.has_previous %}
+                {% if blogs_page.has_previous %}
                     <a href="?page=1{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">首页</a>
-                    <a href="?page={{ songs_page.previous_page_number }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">上一页</a>
+                    <a href="?page={{ blogs_page.previous_page_number }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">上一页</a>
                 {% endif %}
 
                 <span class="page-number">
-                    {% with ''|center:5 as range %}
-                    {% for _ in range %}
-                        {% with forloop.counter0|add:songs_page.number|add:-2 as page_number %}
-                            {% if page_number > 0 and page_number <= songs_page.paginator.num_pages %}
-                                <a href="?page={{ page_number }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}" 
-                                   class="{% if page_number == songs_page.number %}current{% endif %}">
-                                    {{ page_number }}
-                                </a>
-                            {% endif %}
-                        {% endwith %}
+                    {% for page_number in range(blogs_page.number - 2, blogs_page.number + 3) %}
+                        {% if 1 <= page_number <= blogs_page.paginator.num_pages %}
+                            <a href="?page={{ page_number }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}"
+                            class="{% if page_number == blogs_page.number %}current{% endif %}">
+                            {{ page_number }}
+                        </a>
+                        {% endif %}
                     {% endfor %}
-                    {% endwith %}
                 </span>
 
-                {% if songs_page.has_next %}
-                    <a href="?page={{ songs_page.next_page_number }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">下一页</a>
-                    <a href="?page={{ paginator.num_pages }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">尾页</a>
+                {% if blogs_page.has_next %}
+                    <a href="?page={{ blogs_page.next_page_number }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">下一页</a>
+                    <a href="?page={{ blogs_page.paginator.num_pages }}{% if search_query %}&search={{ search_query }}&search_item={{ search_item }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">尾页</a>
                 {% endif %}
                 
                 <!-- 页码跳转 -->
                 <div class="page-jump">
                     <span>跳转到第</span>
-                    <input type="number" id="pageInput" min="1" max="{{ paginator.num_pages }}" placeholder="页码">
+                    <input type="number" id="pageInput" min="1" max="{{ blogs_page.paginator.num_pages }}" placeholder="页码">
                     <span>页</span>
                     <button onclick="jumpToPage()">跳转</button>
                 </div>
@@ -276,7 +275,7 @@
         function jumpToPage() {
             const pageInput = document.getElementById('pageInput');
             const page = parseInt(pageInput.value);
-            const maxPage = {{ paginator.num_pages }};
+            const maxPage = {{ blogs_page.paginator.num_pages }};
             
             if (page && page >= 1 && page <= maxPage) {
                 let url = '?page=' + page;

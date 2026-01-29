@@ -1,0 +1,19 @@
+<head>
+    <title>Home Page</title>
+</head>
+
+<body>
+    <h1>Welcome to the Home Page</h1>
+    <p> This is the main landing page of the website. </p>
+    <a href="/user">To user</a>
+    <a href="/blog/1">To blog 1</a>
+    <a href="/log">To log</a>
+    <input type="text" id="blogid">
+    <button onclick="goToBlog()">Go</button>
+    <script>
+        function goToBlog() {
+            var blogId = document.getElementById("blogid").value;
+            window.location.href = "/blog/" + blogId;
+        }
+    </script>
+</body>
