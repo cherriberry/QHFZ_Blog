@@ -200,7 +200,7 @@
     <div class="page-container">
         <div class="left-sidebar">
             <ul class="picture">
-                <img src="logo.png" alt="Logo">
+                <img src="{{ url_for('static', filename='OIP-C.jpg') }}" alt="Logo" width="350" height="200">
             </ul>
             <ul class="category-list">
                 <li><a href="{{ url_for('home') }}" class="{% if not selected_category %}active{% endif %}">所有歌曲</a></li>

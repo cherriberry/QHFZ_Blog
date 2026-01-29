@@ -18,4 +18,4 @@ if __name__ == '__main__':
         # 1. 代码修改后自动重启服务器
         # 2. 提供详细的错误页面
         # 3. 禁用生产环境优化
-    app.run(host='0.0.0.0', port=8082,debug=True)
+    app.run(host='0.0.0.0', port=8080,debug=True)
