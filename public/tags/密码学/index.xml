@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>密码学 on My New Hugo Site</title>
+    <link>http://localhost:1313/tags/%E5%AF%86%E7%A0%81%E5%AD%A6/</link>
+    <description>Recent content in 密码学 on My New Hugo Site</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 10 Jan 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E5%AF%86%E7%A0%81%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>密码安全基础</title>
+      <link>http://localhost:1313/posts/%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E5%9F%BA%E7%A1%80/</link>
+      <pubDate>Sat, 10 Jan 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E5%9F%BA%E7%A1%80/</guid>
+      <description>&lt;h2 id=&#34;一密码安全重要性&#34;&gt;一、密码安全重要性&#xD;&#xA;&lt;/h2&gt;&lt;p&gt;密码是保护数字身份的第一道防线。弱密码会导致隐私泄露和财产损失。&lt;/p&gt;&#xA;&lt;h2 id=&#34;二密码学基础&#34;&gt;二、密码学基础&#xD;&#xA;&lt;/h2&gt;&lt;h3 id=&#34;1-哈希函数&#34;&gt;1. 哈希函数&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;单向加密，不可逆&lt;/li&gt;&#xA;&lt;li&gt;相同输入永远输出相同结果&lt;/li&gt;&#xA;&lt;li&gt;常见算法：SHA-256、bcrypt&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;2-对称加密&#34;&gt;2. 对称加密&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;同一个密钥加密和解密&lt;/li&gt;&#xA;&lt;li&gt;常用算法：AES&lt;/li&gt;&#xA;&lt;li&gt;适用于文件加密&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;3-非对称加密&#34;&gt;3. 非对称加密&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;公钥加密，私钥解密&lt;/li&gt;&#xA;&lt;li&gt;常用算法：RSA、ECC&lt;/li&gt;&#xA;&lt;li&gt;用于SSL证书、数字签名&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;三密码存储安全&#34;&gt;三、密码存储安全&#xD;&#xA;&lt;/h2&gt;&lt;h3 id=&#34;禁止的做法&#34;&gt;禁止的做法&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;明文存储密码&lt;/li&gt;&#xA;&lt;li&gt;使用MD5等弱哈希&lt;/li&gt;&#xA;&lt;li&gt;可逆加密存储&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;正确做法&#34;&gt;正确做法&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;加盐哈希存储&lt;/li&gt;&#xA;&lt;li&gt;使用bcrypt、Argon2等强算法&lt;/li&gt;&#xA;&lt;li&gt;每个用户不同盐值&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;四个人密码管理&#34;&gt;四、个人密码管理&#xD;&#xA;&lt;/h2&gt;&lt;h3 id=&#34;强密码规则&#34;&gt;强密码规则&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;至少12位字符&lt;/li&gt;&#xA;&lt;li&gt;混合大小写、数字、符号&lt;/li&gt;&#xA;&lt;li&gt;不要用常见词汇&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;密码工具&#34;&gt;密码工具&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;密码管理器：Bitwarden、1Password&lt;/li&gt;&#xA;&lt;li&gt;启用双因素认证&lt;/li&gt;&#xA;&lt;li&gt;定期更换重要密码&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI安全 on My New Hugo Site</title>
+    <link>http://localhost:1313/categories/ai%E5%AE%89%E5%85%A8/</link>
+    <description>Recent content in AI安全 on My New Hugo Site</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 10 Jan 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/categories/ai%E5%AE%89%E5%85%A8/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI安全入门</title>
+      <link>http://localhost:1313/posts/ai%E5%AE%89%E5%85%A8%E5%85%A5%E9%97%A8/</link>
+      <pubDate>Sat, 10 Jan 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/ai%E5%AE%89%E5%85%A8%E5%85%A5%E9%97%A8/</guid>
+      <description>&lt;h1 id=&#34;ai安全入门&#34;&gt;AI安全入门&#xD;&#xA;&lt;/h1&gt;&lt;h2 id=&#34;一ai安全概述&#34;&gt;一、AI安全概述&#xD;&#xA;&lt;/h2&gt;&lt;p&gt;AI系统面临独特的安全威胁，需要专门防护。&lt;/p&gt;&#xA;&lt;h2 id=&#34;二主要安全威胁&#34;&gt;二、主要安全威胁&#xD;&#xA;&lt;/h2&gt;&lt;h3 id=&#34;1-对抗样本攻击&#34;&gt;1. 对抗样本攻击&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;添加微小扰动误导AI判断&lt;/li&gt;&#xA;&lt;li&gt;导致错误分类&lt;/li&gt;&#xA;&lt;li&gt;防御：对抗训练&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;2-数据投毒&#34;&gt;2. 数据投毒&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;污染训练数据&lt;/li&gt;&#xA;&lt;li&gt;影响模型性能&lt;/li&gt;&#xA;&lt;li&gt;防御：数据清洗&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;3-模型窃取&#34;&gt;3. 模型窃取&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;通过API查询复制模型&lt;/li&gt;&#xA;&lt;li&gt;盗取知识产权&lt;/li&gt;&#xA;&lt;li&gt;防御：查询限制&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>教程 on My New Hugo Site</title>
+    <link>http://localhost:1313/tags/%E6%95%99%E7%A8%8B/</link>
+    <description>Recent content in 教程 on My New Hugo Site</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 10 Jan 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E6%95%99%E7%A8%8B/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hugo静态网站快速入门指南</title>
+      <link>http://localhost:1313/posts/hugo%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/</link>
+      <pubDate>Sat, 10 Jan 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/hugo%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/</guid>
+      <description>&lt;h2 id=&#34;一hugo简介&#34;&gt;一、Hugo简介&#xD;&#xA;&lt;/h2&gt;&lt;p&gt;Hugo是一个用Go语言编写的静态网站生成器，以其&lt;strong&gt;速度快&lt;/strong&gt;和&lt;strong&gt;简单易用&lt;/strong&gt;而闻名。&lt;/p&gt;&#xA;&lt;h3 id=&#34;主要特点&#34;&gt;主要特点&#xD;&#xA;&lt;/h3&gt;&lt;ul&gt;&#xA;&lt;li&gt;⚡ &lt;strong&gt;极速生成&lt;/strong&gt;：生成上千页面只需几秒钟&lt;/li&gt;&#xA;&lt;li&gt;📝 &lt;strong&gt;Markdown支持&lt;/strong&gt;：使用简单的Markdown语法写作&lt;/li&gt;&#xA;&lt;li&gt;🎨 &lt;strong&gt;主题丰富&lt;/strong&gt;：大量开源主题可供选择&lt;/li&gt;&#xA;&lt;li&gt;🔧 &lt;strong&gt;配置简单&lt;/strong&gt;：单个配置文件管理所有设置&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;二安装hugo&#34;&gt;二、安装Hugo&#xD;&#xA;&lt;/h2&gt;&lt;h3 id=&#34;windows系统&#34;&gt;Windows系统&#xD;&#xA;&lt;/h3&gt;&lt;ol&gt;&#xA;&lt;li&gt;访问Hugo GitHub Releases页面&lt;/li&gt;&#xA;&lt;li&gt;下载 &lt;code&gt;hugo_extended_xxx_windows-amd64.zip&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;解压得到 &lt;code&gt;hugo.exe&lt;/code&gt; 文件&lt;/li&gt;&#xA;&lt;li&gt;放到项目目录或添加到系统PATH&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h3 id=&#34;验证安装&#34;&gt;验证安装&#xD;&#xA;&lt;/h3&gt;&lt;p&gt;./hugo.exe version&lt;/p&gt;&#xA;&lt;h1 id=&#34;显示hugo-v01543extended&#34;&gt;显示：hugo v0.154.3+extended&#xD;&#xA;&lt;/h1&gt;</description>
+    </item>
+  </channel>
+</rss>
